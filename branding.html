@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BizForge | Branding Tools</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body data-page="branding">
+    <header class="topbar">
+      <a class="brand-mark" href="/">BizForge</a>
+      <div class="topbar-controls">
+        <a class="pill-link" href="/">Home</a>
+        <button id="themeToggle" class="pill-button" type="button">Theme</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="context-panel">
+        <h1>Branding Workspace</h1>
+        <p>Keep your context consistent across every tool.</p>
+        <div class="context-grid">
+          <label>
+            Industry
+            <input id="contextIndustry" placeholder="Fintech, Beauty, SaaS..." />
+          </label>
+          <label>
+            Tone
+            <select id="contextTone">
+              <option value="professional">professional</option>
+              <option value="friendly">friendly</option>
+              <option value="bold">bold</option>
+              <option value="playful">playful</option>
+              <option value="luxury">luxury</option>
+              <option value="minimal">minimal</option>
+              <option value="innovative">innovative</option>
+              <option value="trustworthy">trustworthy</option>
+              <option value="energetic">energetic</option>
+            </select>
+          </label>
+          <label>
+            Language
+            <select id="contextLanguage">
+              <option>English</option>
+              <option>Spanish</option>
+              <option>French</option>
+              <option>German</option>
+              <option>Hindi</option>
+            </select>
+          </label>
+          <button id="applyContextBtn" class="cta-primary compact" type="button">
+            Apply Context
+          </button>
+        </div>
+      </section>
+
+      <section class="tabs-shell">
+        <div class="tab-list" role="tablist">
+          <button class="tab-button active" data-tab="brand" type="button">Brand</button>
+          <button class="tab-button" data-tab="logo" type="button">Logo</button>
+          <button class="tab-button" data-tab="content" type="button">Content</button>
+          <button class="tab-button" data-tab="design" type="button">Design</button>
+          <button class="tab-button" data-tab="sentiment" type="button">Sentiment</button>
+          <button class="tab-button" data-tab="chat" type="button">Chat</button>
+        </div>
+
+        <section class="tab-panel active" data-panel="brand">
+          <h2>Brand Name Generator</h2>
+          <form id="brandForm">
+            <label>
+              Industry
+              <input id="brandIndustry" required />
+            </label>
+            <label>
+              Keywords (comma separated)
+              <input id="brandKeywords" required />
+            </label>
+            <label>
+              Tone
+              <select id="brandTone">
+                <option value="professional">professional</option>
+                <option value="friendly">friendly</option>
+                <option value="bold">bold</option>
+                <option value="playful">playful</option>
+                <option value="luxury">luxury</option>
+                <option value="minimal">minimal</option>
+                <option value="innovative">innovative</option>
+                <option value="trustworthy">trustworthy</option>
+                <option value="energetic">energetic</option>
+              </select>
+            </label>
+            <label>
+              Language
+              <select id="brandLanguage">
+                <option>English</option>
+                <option>Spanish</option>
+                <option>French</option>
+                <option>German</option>
+                <option>Hindi</option>
+              </select>
+            </label>
+            <button id="brandSubmit" class="cta-primary compact" type="submit">Generate Names</button>
+          </form>
+          <div id="brandOutput" class="result-box"></div>
+        </section>
+
+        <section class="tab-panel" data-panel="logo">
+          <h2>Logo Prompt + Image</h2>
+          <form id="logoPromptForm">
+            <label>
+              Brand Name
+              <input id="logoBrandName" required />
+            </label>
+            <label>
+              Industry
+              <input id="logoIndustry" required />
+            </label>
+            <label>
+              Keywords
+              <input id="logoKeywords" required />
+            </label>
+            <button id="logoPromptSubmit" class="cta-primary compact" type="submit">
+              Generate Logo Prompt
+            </button>
+          </form>
+
+          <label>
+            Logo Prompt (editable)
+            <textarea id="logoPromptText" rows="6"></textarea>
+          </label>
+          <button id="logoImageSubmit" class="cta-secondary compact" type="button">
+            Generate Logo Image
+          </button>
+          <div id="logoOutput" class="result-box"></div>
+          <img id="logoPreview" class="logo-preview hidden" alt="Generated logo" />
+        </section>
+
+        <section class="tab-panel" data-panel="content">
+          <h2>Marketing Content</h2>
+          <form id="contentForm">
+            <label>
+              Brand Description
+              <textarea id="brandDescription" rows="5" required></textarea>
+            </label>
+            <label>
+              Tone
+              <select id="contentTone">
+                <option value="professional">professional</option>
+                <option value="friendly">friendly</option>
+                <option value="bold">bold</option>
+                <option value="playful">playful</option>
+                <option value="luxury">luxury</option>
+                <option value="minimal">minimal</option>
+                <option value="innovative">innovative</option>
+                <option value="trustworthy">trustworthy</option>
+                <option value="energetic">energetic</option>
+              </select>
+            </label>
+            <label>
+              Content Type
+              <select id="contentType">
+                <option value="product description">product description</option>
+                <option value="caption">caption</option>
+                <option value="ad copy">ad copy</option>
+              </select>
+            </label>
+            <label>
+              Language
+              <select id="contentLanguage">
+                <option>English</option>
+                <option>Spanish</option>
+                <option>French</option>
+                <option>German</option>
+                <option>Hindi</option>
+              </select>
+            </label>
+            <button id="contentSubmit" class="cta-primary compact" type="submit">
+              Generate Content
+            </button>
+          </form>
+          <div id="contentOutput" class="result-box"></div>
+        </section>
+
+        <section class="tab-panel" data-panel="design">
+          <h2>Color Palette Guidance</h2>
+          <form id="designForm">
+            <label>
+              Tone
+              <select id="designTone">
+                <option value="professional">professional</option>
+                <option value="friendly">friendly</option>
+                <option value="bold">bold</option>
+                <option value="playful">playful</option>
+                <option value="luxury">luxury</option>
+                <option value="minimal">minimal</option>
+                <option value="innovative">innovative</option>
+                <option value="trustworthy">trustworthy</option>
+                <option value="energetic">energetic</option>
+              </select>
+            </label>
+            <label>
+              Industry
+              <input id="designIndustry" required />
+            </label>
+            <button id="designSubmit" class="cta-primary compact" type="submit">
+              Get Palettes
+            </button>
+          </form>
+          <div id="designOutput" class="result-box"></div>
+        </section>
+
+        <section class="tab-panel" data-panel="sentiment">
+          <h2>Sentiment Analyzer</h2>
+          <form id="sentimentForm">
+            <label>
+              Text to Analyze
+              <textarea id="sentimentText" rows="6" required></textarea>
+            </label>
+            <label>
+              Target Brand Tone
+              <select id="sentimentTone">
+                <option value="professional">professional</option>
+                <option value="friendly">friendly</option>
+                <option value="bold">bold</option>
+                <option value="playful">playful</option>
+                <option value="luxury">luxury</option>
+                <option value="minimal">minimal</option>
+                <option value="innovative">innovative</option>
+                <option value="trustworthy">trustworthy</option>
+                <option value="energetic">energetic</option>
+              </select>
+            </label>
+            <button id="sentimentSubmit" class="cta-primary compact" type="submit">
+              Analyze Sentiment
+            </button>
+          </form>
+          <div id="sentimentOutput" class="result-box"></div>
+        </section>
+
+        <section class="tab-panel" data-panel="chat">
+          <h2>AI Branding Consultant</h2>
+          <form id="chatForm">
+            <label>
+              Ask BizForge
+              <textarea id="chatMessage" rows="4" required></textarea>
+            </label>
+            <button id="chatSubmit" class="cta-primary compact" type="submit">Send Message</button>
+          </form>
+
+          <form id="voiceForm" class="voice-form">
+            <label>
+              Voice Input (wav/flac/aiff)
+              <input id="voiceFile" type="file" accept=".wav,.flac,.aif,.aiff" required />
+            </label>
+            <button id="voiceSubmit" class="cta-secondary compact" type="submit">
+              Transcribe Voice
+            </button>
+          </form>
+
+          <div id="voiceOutput" class="result-box"></div>
+          <div id="chatOutput" class="result-box"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
